@@ -87,9 +87,6 @@ A function symbol is callable on terms, and returns a [`FunctionTerm`](@ref).
 # Examples
 ```julia-repl
 julia> succ = FunctionSymbol(:succ, 1); x = Variable(:x);
-
-julia> syntaxstring(succ(succ(x)))
-"succ(succ(x))"
 ```
 
 See also [`FunctionTerm`](@ref), [`FOStructure`](@ref).
@@ -123,6 +120,9 @@ julia> succ = FunctionSymbol(:succ, 1); x = Variable(:x);
 
 julia> typeof(succ(succ(x)))
 FunctionTerm{1}
+
+julia> syntaxstring(succ(succ(x)))
+"succ(succ(x))"
 ```
 
 See also [`FunctionSymbol`](@ref), [`functionsymbol`](@ref), [`arguments`](@ref).
