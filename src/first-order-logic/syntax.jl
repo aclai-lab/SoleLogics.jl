@@ -201,7 +201,7 @@ A predicate (relation) symbol with a fixed `arity`.
 
 A predicate on its own is just an identifier, but it becomes a 
 [`PredicateAtom`](@ref) when you compose it with a number of arguments 
-([`Term`](@ref)s) matching the arity.
+([`Term`](@ref)s) matching the arity (possibly zero).
 
 The difference is that a [`PredicateAtom`](@ref) really is a first-order formula
 and, thus, you can tell whether it is true or false (see [`FOStructure`](@ref).
