@@ -82,11 +82,18 @@ syntaxstring(t::Union{Variable, Constant}; kwargs...) = string(name(t))
     end
 
 A function symbol with a fixed `arity`.
-A function symbol is callable on terms, and returns a [`FunctionTerm`](@ref).
+Beware, this is not a term (see [`Term`](@ref)) but just a placeholder for a 
+name; it becomes a term when you compose it with a number of arguments (which 
+are themselves terms) matching the arity (possibly zero).
 
 # Examples
 ```julia-repl
-julia> succ = FunctionSymbol(:succ, 1); x = Variable(:x);
+julia> succ = FunctionSymbol(:succ, 1); 
+julia> x = Variable(:x);
+
+# a function symbol (functor) and other terms, together, they are a new term
+julia> succ(x)
+FunctionTerm{1}: succ(x)
 ```
 
 See also [`FunctionTerm`](@ref), [`FOStructure`](@ref).
@@ -191,8 +198,8 @@ end
     end
 
 A predicate (relation) symbol with a fixed `arity`.
-A predicate is callable on terms, and returns a [`PredicateAtom`](@ref), that is, a
-first-order atomic formula.
+A predicate is callable on terms, and returns a [`PredicateAtom`](@ref), that is,
+a first-order atomic formula.
 
 # Examples
 ```julia-repl
