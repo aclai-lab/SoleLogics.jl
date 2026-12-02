@@ -239,7 +239,7 @@ struct Predicate <: AbstractRelation
 end
 
 name(p::Predicate) = p.name
-arity(p::Predicate) = p.arity
+arity(p::Predicate) = p.arity # TODO: fix @broken tests
 syntaxstring(p::Predicate; kwargs...) = string(name(p))
 
 """
@@ -337,8 +337,8 @@ Base.hash(a::PredicateAtom) = hash(a, zero(UInt))
     t1 ≐ t2
 
 The binary equality predicate.
-Unless a [`FOStructure`](@ref) explicitly interprets it, it is interpreted as `isequal`
-on domain elements.
+Unless a [`FOStructure`](@ref) explicitly interprets it, it is interpreted as 
+`isequal` on domain elements.
 The infix helper `≐` can be typed by `\\doteq<tab>`.
 
 See also [`Predicate`](@ref).
