@@ -8,7 +8,16 @@
 A term, built from [`Variable`](@ref)s and [`Constant`](@ref)s by applying
 [`FunctionSymbol`](@ref)s (see [`FunctionTerm`](@ref)).
 
-Terms appear as the arguments of a [`PredicateAtom`](@ref).
+In first order logic, the variables, constants and functions are called 
+terms; in other words, they are anything that can appear as an argument in 
+a predicate.
+
+In `∃x max(5, 3) < x`, x is a variable (a bound one! see [`Variable`](@ref)),
+5 and 3 are constants and max is a function. All such elements can appear within
+the predicate `<` (less), which tells us a truth value.
+
+Please note that `max(5, 3)`, while `max` alone is just a [`FunctionSymbol`](@ref),
+also called functor in the literature.
 
 See also [`Variable`](@ref), [`Constant`](@ref), [`FunctionTerm`](@ref),
 [`variables`](@ref), [`evaluate`](@ref).
