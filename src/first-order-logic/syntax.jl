@@ -151,6 +151,11 @@ FunctionTerm(f::FunctionSymbol, args::Term...) = FunctionTerm(f, args)
 (f::FunctionSymbol)(args::Term...) = FunctionTerm(f, args)
 
 """
+    arity(::FunctionTerm{N}) where {N} = N
+"""
+arity(::FunctionTerm{N}) where {N} = N
+
+"""
     functionsymbol(t::FunctionTerm)::FunctionSymbol
 
 # Examples
@@ -278,6 +283,11 @@ PredicateAtom(p::Predicate, args::Term...) = PredicateAtom{length(args)}(p, args
 (p::Predicate)(args::Term...) = PredicateAtom(p, args)
 
 """
+    arity(::PredicateAtom{N}) where {N} = N
+"""
+arity(::PredicateAtom{N}) where {N} = N
+
+"""
     predicate(a::PredicateAtom)::Predicate
 
 # Examples
@@ -294,6 +304,7 @@ Predicate(:Less, 2)
 Return the predicate symbol of a first-order atomic formula.
 """
 predicate(a::PredicateAtom) = a.predicate
+
 arguments(a::PredicateAtom) = a.args
 
 function Base.:(==)(a::PredicateAtom, b::PredicateAtom)
