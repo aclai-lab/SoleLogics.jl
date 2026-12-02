@@ -2,6 +2,18 @@
 #### First-order structures ################################################################
 ############################################################################################
 
+# struct FOSemantics{V,D} <: Interpretation
+#     domain::V{D}
+#     constants::V{Constant}
+#     functions::V{FunctionSymbol}
+#     predicates::V{Predicate}
+# end
+#
+#
+# struct FOModel
+#   TODO: meanings
+# end
+
 """
     struct FOStructure{D} <: Interpretation
         domain::Vector{D}
@@ -45,6 +57,8 @@ julia> M = FOStructure(0:3;
 julia> check(∀(x, ∃(y, Less(x, y) ∨ (x ≐ y))), M)
 true
 
+# TODO: the assignments here should define the model, that is, we should also 
+# provide a definition for all the function and the predicate symbols
 julia> check(Less(zero, x), M; assignment = Dict(x => 2))
 true
 ```
@@ -218,6 +232,7 @@ function _holds(I::Union{AbstractSet, AbstractVector}, args::Tuple)
 end
 _holds(I, args::Tuple) = I(args...)::Bool
 
+# TODO: is this redundant?
 """
     interpret(φ::Formula, M::FOStructure; assignment = Dict())::BooleanTruth
 

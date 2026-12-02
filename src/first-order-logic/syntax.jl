@@ -354,7 +354,7 @@ isgrounding(EQUALITY) = false
 istoone(EQUALITY) = false # this is not many-to-one
 
 """See [`EQUALITY`](@ref)."""
-≐(t1::Term, t2::Term) = EQUALITY(t1, t2)
+≐(t1::Term, t2::Term) = EQUALITY(t1, t2) # TODO: remove this special symbol
 
 function syntaxstring(a::PredicateAtom; parenthesize_atoms = false, kwargs...)
     args = map(t -> syntaxstring(t; kwargs...), arguments(a))
@@ -397,6 +397,9 @@ abstract type AbstractQuantifier <: Connective end
 ```julia-repl
 julia> x = Variable(:x)
 
+julia> ForAll(x)
+ForAll: ∀x 
+
 julia> variable(ForAll(x)) == x
 true
 ```
@@ -415,6 +418,7 @@ Change the binded variable within a quantifier.
 julia> x = Variable(:x); y = Variable(:y);
 
 julia> fax = ForAll(x);
+ForAll: ∀x 
 
 julia> SoleLogics.FirstOrderLogics.rebind(fax, y)
 ForAll: ∀y 
@@ -674,6 +678,7 @@ See also [`freevariables`](@ref).
 substitute(t::Variable, x::Variable, s::Term) = t == x ? s : t
 substitute(t::Constant, ::Variable, ::Term) = t
 function substitute(t::FunctionTerm, x::Variable, s::Term)
+    # TODO: an illegal substitution should be stopped
     FunctionTerm(functionsymbol(t), map(a -> substitute(a, x, s), arguments(t)))
 end
 
