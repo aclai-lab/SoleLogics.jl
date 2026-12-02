@@ -278,7 +278,6 @@ struct PredicateAtom{N} <: AbstractAtom
         new{N}(p, args)
     end
 end
-PredicateAtom(p::Predicate, args::Term...) = PredicateAtom{length(args)}(p, args)
 
 # constructors forcing the PredicateAtom{N} shape, or casting to NTuples
 PredicateAtom(p::Predicate, args::NTuple{N, Term}) where {N} = PredicateAtom{N}(p, args)
@@ -287,10 +286,12 @@ PredicateAtom{N}(p::Predicate, args::Term...) where {N} = PredicateAtom{N}(p, ar
 
 (p::Predicate)(args::Term...) = PredicateAtom(p, args)
 
-"""
-    arity(::PredicateAtom{N}) where {N} = N
-"""
-arity(::PredicateAtom{N}) where {N} = N
+# nop! this is wrong because SoleLogics thinks that arity is how many children
+# you have in a tree structure, but predicates are leafs by design.
+# """
+#     arity(::PredicateAtom{N}) where {N} = N
+# """
+# arity(::PredicateAtom{N}) where {N} = N
 
 """
     predicate(a::PredicateAtom)::Predicate
@@ -312,8 +313,17 @@ predicate(a::PredicateAtom) = a.predicate
 
 arguments(a::PredicateAtom) = a.args
 
+# if isequal is not overloaded, this definition of arity 
+# causes a stack overlflow when combined with isequal; try with
+# @variables x y
+# Less = Predicate(:Less, 2)
+# isequal(Less(x, succ(y)), Less(x, succ(y)))
 function Base.:(==)(a::PredicateAtom, b::PredicateAtom)
     predicate(a) == predicate(b) && arguments(a) == arguments(b)
+end
+
+function Base.isequal(a::PredicateAtom, b::PredicateAtom)
+    isequal(predicate(a), predicate(b)) && isequal(arguments(a), arguments(b))
 end
 Base.hash(a::PredicateAtom, h::UInt) = hash(arguments(a), hash(predicate(a), h))
 Base.hash(a::PredicateAtom) = hash(a, zero(UInt))

@@ -21,9 +21,10 @@ succ = FunctionSymbol(:succ, 1)
 plus = FunctionSymbol(:plus, 2)
 
 # finally, predicate names with their arity
+ItRains = Predicate(:ItRains, 0)
 Even = Predicate(:Even, 1)
 Less = Predicate(:Less, 2)
-Rain = Predicate(:Rain, 0)
+
 
 @test x isa Variable && x == Variable(:x) && x == Variable("x")
 @test zero isa Constant
@@ -42,10 +43,21 @@ Rain = Predicate(:Rain, 0)
 @test hash(Less(x, y)) == hash(Less(x, y))
 @test length(Set([Less(x, y), Less(x, y), Less(y, x)])) == 2
 
+@test arity(succ) == 1
+@test arity(plus) == 2
+@test arity(succ(x)) == 1
+@test arity(plus(x, zero)) == 2
+@test arity(ItRains) == 0
+@test arity(Even) == 1
+@test arity(Less) == 2
+@test arity(ItRains()) == 0
+@test arity(Even(x)) == 0
+@test arity(Less(x,y)) == 0
+
 @test syntaxstring(x) == "x"
 @test syntaxstring(plus(succ(x), zero)) == "plus(succ(x), zero)"
 @test syntaxstring(Less(x, succ(y))) == "Less(x, succ(y))"
-@test syntaxstring(Rain()) == "Rain"
+@test syntaxstring(ItRains()) == "ItRains"
 @test syntaxstring(x ≐ zero) == "x = zero"
 
 # quantifiers are unary connectives
@@ -66,7 +78,7 @@ Rain = Predicate(:Rain, 0)
 
 @test syntaxstring(φ) == "∀x ∃y Less(x, y)"
 @test syntaxstring(∀(x, Even(x) → Less(zero, x))) == "∀x (Even(x) → Less(zero, x))"
-@test syntaxstring(¬∃(x, Even(x)) ∧ Rain()) == "¬∃x Even(x) ∧ Rain"
+@test syntaxstring(¬∃(x, Even(x)) ∧ ItRains()) == "¬∃x Even(x) ∧ ItRains"
 
 # mixing with propositional connectives and atoms
 @atoms p
@@ -85,7 +97,7 @@ Rain = Predicate(:Rain, 0)
 @test freevariables(Even(x) ∧ ∃(x, Less(x, y))) == Set([x, y])
 @test issentence(φ)
 @test !issentence(∃(y, Less(x, y)))
-@test issentence(p ∧ Rain())
+@test issentence(p ∧ ItRains())
 
 @test predicates(∀(x, Even(x) ∨ Less(x, zero))) == [Even, Less]
 @test constants(Less(zero, plus(x, zero))) == [zero]
@@ -113,7 +125,7 @@ M = FOStructure(0:3;
     constants = [zero => 0],
     functions = [succ => (n -> min(n + 1, 3)),
         plus => Dict((a, b) => min(a + b, 3) for a in 0:3 for b in 0:3),],
-    predicates = [Even => iseven, Less => <, Rain => false],
+    predicates = [Even => iseven, Less => <, ItRains => false],
 )
 
 @test domain(M) == [0, 1, 2, 3]
@@ -125,7 +137,7 @@ M = FOStructure(0:3;
 @test_throws ErrorException evaluate(x, M)
 
 @test check(Even(zero), M)
-@test !check(Rain(), M)
+@test !check(ItRains(), M)
 @test check(Less(zero, x), M; assignment = Dict(x => 2))
 @test !check(Less(zero, x), M; assignment = Dict(x => 0))
 @test interpret(Even(zero), M) == ⊤
