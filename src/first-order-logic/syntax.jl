@@ -176,7 +176,7 @@ end
 ############################################################################################
 
 """
-    struct Predicate
+    struct Predicate <: AbstractRelation
         name::Symbol
         arity::Int
     end
@@ -193,9 +193,10 @@ julia> syntaxstring(Less(x, y))
 "Less(x, y)"
 ```
 
-See also [`PredicateAtom`](@ref), [`EQUALITY`](@ref), [`FOStructure`](@ref).
+See also [`AbstractRelation`](@ref), [`EQUALITY`](@ref), [`FOStructure`](@ref),
+[`PredicateAtom`](@ref).
 """
-struct Predicate
+struct Predicate <: AbstractRelation
     name::Symbol
     arity::Int
 
@@ -282,8 +283,18 @@ The binary equality predicate.
 Unless a [`FOStructure`](@ref) explicitly interprets it, it is interpreted as `isequal`
 on domain elements.
 The infix helper `≐` can be typed by `\\doteq<tab>`.
+
+See also [`Predicate`](@ref).
 """
 const EQUALITY = Predicate(:(=), 2)
+
+# see the corresponding docstrings in src/types/modal-logic.jl
+issymetric(EQUALITY) = true
+isreflexive(EQUALITY) = true
+istransitive(EQUALITY) = true
+hasconverse(EQUALITY) = false
+isgrounding(EQUALITY) = false
+istoone(EQUALITY) = false # this is not many-to-one
 
 """See [`EQUALITY`](@ref)."""
 ≐(t1::Term, t2::Term) = EQUALITY(t1, t2)
