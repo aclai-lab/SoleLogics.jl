@@ -280,6 +280,11 @@ struct PredicateAtom{N} <: AbstractAtom
 end
 PredicateAtom(p::Predicate, args::Term...) = PredicateAtom{length(args)}(p, args)
 
+# constructors forcing the PredicateAtom{N} shape, or casting to NTuples
+PredicateAtom(p::Predicate, args::NTuple{N, Term}) where {N} = PredicateAtom{N}(p, args)
+PredicateAtom(p::Predicate, args::Term...) = PredicateAtom(p, args)
+PredicateAtom{N}(p::Predicate, args::Term...) where {N} = PredicateAtom{N}(p, args)
+
 (p::Predicate)(args::Term...) = PredicateAtom(p, args)
 
 """
