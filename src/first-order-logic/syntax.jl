@@ -265,7 +265,7 @@ struct PredicateAtom{N} <: AbstractAtom
     predicate::Predicate
     args::NTuple{N, Term}
 
-    function PredicateAtom(p::Predicate, args::NTuple{N, Term}) where {N}
+    function PredicateAtom{N}(p::Predicate, args::NTuple{N, Term}) where {N}
         if arity(p) != N
             throw(ArgumentError("Cannot apply predicate $(name(p)) of arity " *
                                 "$(arity(p)) to $(N) arguments."))
@@ -273,7 +273,7 @@ struct PredicateAtom{N} <: AbstractAtom
         new{N}(p, args)
     end
 end
-PredicateAtom(p::Predicate, args::Term...) = PredicateAtom(p, args)
+PredicateAtom(p::Predicate, args::Term...) = PredicateAtom{length(args)}(p, args)
 
 (p::Predicate)(args::Term...) = PredicateAtom(p, args)
 
