@@ -198,12 +198,23 @@ end
     end
 
 A predicate (relation) symbol with a fixed `arity`.
-A predicate is callable on terms, and returns a [`PredicateAtom`](@ref), that is,
-a first-order atomic formula.
+
+A predicate on its own is just an identifier, but it becomes a 
+[`PredicateAtom`](@ref) when you compose it with a number of arguments 
+([`Term`](@ref)s) matching the arity.
+
+The difference is that a [`PredicateAtom`](@ref) really is a first-order formula
+and, thus, you can tell whether it is true or false (see [`FOStructure`](@ref).
 
 # Examples
 ```julia-repl
-julia> Less = Predicate(:Less, 2); x, y = Variable(:x), Variable(:y);
+julia> Less = Predicate(:Less, 2); 
+julia> x, y = Variable(:x), Variable(:y);
+
+# This is no longer just a Predicate (an identifier), but officially becomes a
+# first order logic formula, that is, an object that can be associated with 
+# a truth value.
+julia> Less(x, y)
 
 julia> syntaxstring(Less(x, y))
 "Less(x, y)"
