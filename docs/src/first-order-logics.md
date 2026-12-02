@@ -7,8 +7,11 @@ Pages = ["first-order-logic.md"]
 ```
 
 # [Introduction](@id first-order-logic-introduction)
-Propositional logic reasons about atomic facts that are either true or false, and [modal logic](@ref modal-logic-introduction) adds a controlled form of quantification over the worlds of a Kripke structure.
+Propositional logic reasons about atomic facts that are either true or false, and [propositional modal logic](@ref modal-logic-introduction) adds a controlled form of quantification over the worlds of a Kripke structure.
+
 [First-order logic](https://en.wikipedia.org/wiki/First-order_logic) (FOL) goes further, talking about the elements of a domain, about the relations among them and about functions over them, and quantifying over those elements with the quantifiers ∀ ("for all") and ∃ ("there exists").
+
+Combining both gives quantified modal logic, which reasons over both domain elements and Kripke worlds; this is currently not implemented but, if you are interested, please refer to this [beautiful course about modal logic](https://www.wolfgangschwarz.net/courses/logic2/) by Wolfgang Schwarz's material (Week 9).
 
 For example, the sentence "every element has a strictly greater element" is written
 
