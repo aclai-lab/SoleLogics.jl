@@ -257,11 +257,27 @@ unchanged on first-order formulas.
 ```julia-repl
 julia> Less = Predicate(:Less, 2); x, y = Variable(:x), Variable(:y);
 
-julia> PredicateAtom(Less, x, y)
+julia> Lessxy = PredicateAtom(Less, x, y)
 PredicateAtom{2}: Less(x, y)
 
-julia> CONJUNCTION(PredicateAtom(Less, x, y), PredicateAtom(Less, y, x))
+julia> Lessyx = PredicateAtom(Less, y, x)
+PredicateAtom{2}: Less(y, x)
+
+julia> CONJUNCTION(Lessxy, Lessyx)
 SyntaxBranch: Less(x, y) ∧ Less(y, x)
+
+# this is an atom and its arity is zero; you can imagine this: when representing 
+# this in a tree-like structure, this is a leaf, since this is an atomic object
+julia> arity(Lessxy)
+0
+
+julia> length(arguments(Lessxy))
+2
+
+# notice the difference between arity applied to a PredicateAtom or to a generic 
+# predicate schema
+julia> arity(predicate(Lessxy))
+2
 ```
 
 See also [`Predicate`](@ref), [`predicate`](@ref), [`arguments`](@ref), [`Term`](@ref).
@@ -286,13 +302,6 @@ PredicateAtom{N}(p::Predicate, args::Term...) where {N} = PredicateAtom{N}(p, ar
 
 (p::Predicate)(args::Term...) = PredicateAtom(p, args)
 
-# nop! this is wrong because SoleLogics thinks that arity is how many children
-# you have in a tree structure, but predicates are leafs by design.
-# """
-#     arity(::PredicateAtom{N}) where {N} = N
-# """
-# arity(::PredicateAtom{N}) where {N} = N
-
 """
     predicate(a::PredicateAtom)::Predicate
 
@@ -303,7 +312,7 @@ julia> Less = Predicate(:Less, 2); x, y = Variable(:x), Variable(:y);
 julia> pred = PredicateAtom(Less, x, y)
 PredicateAtom{2}: Less(x, y)
 
-julia> predicate(pred)
+julia> predsymbol = predicate(pred)
 Predicate(:Less, 2)
 ```
 
@@ -313,11 +322,6 @@ predicate(a::PredicateAtom) = a.predicate
 
 arguments(a::PredicateAtom) = a.args
 
-# if isequal is not overloaded, this definition of arity 
-# causes a stack overlflow when combined with isequal; try with
-# @variables x y
-# Less = Predicate(:Less, 2)
-# isequal(Less(x, succ(y)), Less(x, succ(y)))
 function Base.:(==)(a::PredicateAtom, b::PredicateAtom)
     predicate(a) == predicate(b) && arguments(a) == arguments(b)
 end
